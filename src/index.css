@@ -166,6 +166,17 @@
   }
   html {
     scroll-behavior: smooth;
+    /* 装饰层横向溢出（徽章画布 = 直径 × 1.35 的旋转余量，窄屏左右各越界 17.5% 直径）
+       不应产生横向滚动，否则页面可左右拖动、吸顶导航视觉断裂。
+       先给 hidden 兜底（Safari < 16 / 旧 Chromium），支持 clip 时覆盖：
+       clip 不创建滚动容器，也不会把 overflow-y 由 visible 换算成 auto，
+       不改变 sticky 导航与锚点滚动的参照系 */
+    overflow-x: hidden;
+  }
+  @supports (overflow-x: clip) {
+    html {
+      overflow-x: clip;
+    }
   }
   /* 吸顶导航高 64px：锚点跳转后顶部留出余量，否则标题会被导航条盖住 */
   section[id] {
