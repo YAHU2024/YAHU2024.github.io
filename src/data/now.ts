@@ -35,9 +35,16 @@ export interface PlanEntry {
 
 export const now = {
   /** 最后更新时间 */
-  updatedAt: '2026-09-08',
-  /** 最近动态（新→旧），「最近」页日期流数据源 */
+  updatedAt: '2026-12-08',
+  /** 最近动态（新→旧），「最近」页日期流数据源；固定三条，新增时覆盖最旧一条 */
   timeline: [
+    {
+      date: '2026-12-08',
+      text: {
+        zh: '重构 UNARCHIVE 笔记编辑器',
+        en: 'Rebuilt the UNARCHIVE note editor',
+      },
+    },
     {
       date: '2026-10-06',
       text: {
@@ -51,10 +58,6 @@ export const now = {
         zh: '调研 UNARCHIVE 前端重构方案',
         en: 'Researching the frontend refactoring plan for UNARCHIVE',
       },
-    },
-    {
-      date: '2026-08-20',
-      text: { zh: 'QuickTranslate 发布 v1.9.2', en: 'QuickTranslate v1.9.2 released' },
     },
   ] satisfies TimelineEntry[],
   /**
@@ -73,22 +76,22 @@ export const now = {
     },
     {
       tag: 'UNARCHIVE',
-      title: { zh: '推进UI界面重构', en: 'Drive the UI redesign' },
+      title: { zh: '推进笔记编辑器功能重构', en: 'Refactor the note editor' },
       desc: {
-        zh: 'UI调研、动效打磨、交互体验优化，逐步替换旧版界面。',
-        en: 'UI research, motion polish, and interaction improvements — replacing the old UI step by step.',
+        zh: '完善 markdown 笔记编辑实时预览，新增插入分割线、图片、链接等功能。',
+        en: 'Improve live preview for Markdown notes; add horizontal rule, image, and link insertion.',
       },
-      progress: 40,
+      progress: 80,
       status: { zh: '开发中', en: 'WIP' },
     },
     {
       tag: 'QUICKTRANSLATE',
-      title: { zh: '截图翻译开发', en: 'Screenshot translation' },
+      title: { zh: '修复一些BUG', en: 'Fix a batch of bugs' },
       desc: {
-        zh: '生产级OCR截图翻译，复杂背景/漫画识别，自动路由',
-        en: 'Production-grade OCR screenshot translation — complex backgrounds, manga, auto routing',
+        zh: '重新编辑 Qn 时操作无法撤销、超长文本朗读失败...',
+        en: 'Undo breaks when re-editing a question; read-aloud fails on very long text…',
       },
-      progress: 60,
+      progress: 1,
       status: { zh: '开发中', en: 'WIP' },
     },
   ] satisfies PlanEntry[],
